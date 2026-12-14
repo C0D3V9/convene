@@ -1,0 +1,23 @@
+# Free deploy on Render (https://render.com): New > Blueprint > pick this repository.
+#
+# The free plan sleeps after 15 idle minutes and wakes in about a minute. It has no
+# permanent disk, so accounts, history and saved dashboards reset when it sleeps.
+# To keep them: set "plan: starter" (paid), set DATA_DIR to /data, and add
+#   disk: { name: convene-data, mountPath: /data, sizeGB: 1 }
+services:
+  - type: web
+    name: convene
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix server --omit=dev && npm ci --prefix client --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /tmp/convene
+      - key: JWT_SECRET
+        generateValue: true
+      # Optional TURN relay, for networks that block direct calls. To use one, add
+      # TURN_URL, TURN_USERNAME and TURN_CREDENTIAL in the Render dashboard.

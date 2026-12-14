@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+client/public/mediapipe/
+server/data/
+public-link.txt
+.claude/
+*.log
+.env

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Convene: Project Explanation</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root { --ink:#16202c; --muted:#5a6675; --accent:#2f6df6; --accent2:#12b5a5; --line:#e3e8ef; --soft:#f4f7fb; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); font-size: 10.6pt; line-height: 1.55; margin: 0; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; }
+  h2 { font-size: 17pt; margin: 0 0 4mm; padding-top: 2mm; color: var(--ink); }
+  h2 .n { color: var(--accent); margin-right: 3mm; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 3mm; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  .section { page-break-before: always; }
+  .muted { color: var(--muted); }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: var(--soft); padding: 0.3mm 1.2mm; border-radius: 1mm; }
+
+  /* Cover */
+  .cover { height: 258mm; display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(150deg, #0d1b33 0%, #13325f 55%, #0f6d74 100%); color: #fff;
+    margin: -18mm -17mm 0; padding: 30mm 22mm 22mm; }
+  .cover .tag { letter-spacing: .2em; font-size: 9pt; text-transform: uppercase; opacity: .75; }
+  .cover h1 { font-size: 46pt; margin: 6mm 0 4mm; font-weight: 700; }
+  .cover .sub { font-size: 15pt; max-width: 140mm; opacity: .92; line-height: 1.4; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .pillar { border: 1px solid rgba(255,255,255,.25); border-radius: 3mm; padding: 5mm; background: rgba(255,255,255,.06); }
+  .pillar b { display: block; font-size: 12pt; margin-bottom: 1.5mm; }
+  .pillar span { font-size: 9.5pt; opacity: .85; line-height: 1.4; }
+  .cover .foot { font-size: 9pt; opacity: .7; }
+
+  .callout { background: var(--soft); border-left: 1.2mm solid var(--accent); padding: 3.5mm 5mm; border-radius: 0 2mm 2mm 0; margin: 3mm 0 4mm; }
+  .callout.green { border-color: var(--accent2); }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.8pt; }
+  th { text-align: left; background: var(--ink); color: #fff; padding: 2mm 2.5mm; font-weight: 600; }
+  td { padding: 2mm 2.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfd; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .card { border: 1px solid var(--line); border-radius: 2.5mm; padding: 4mm; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 10mm; margin-bottom: 2.5mm; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 6.5mm; height: 6.5mm; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+
+  /* Architecture diagram */
+  .arch { display: grid; grid-template-columns: 1fr 14mm 1fr; align-items: stretch; margin: 3mm 0 5mm; }
+  .zone { border: 1.5px dashed #b9c4d3; border-radius: 3mm; padding: 4mm; }
+  .zone > .zt { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 2.5mm; font-weight: 600; }
+  .box { border-radius: 2mm; padding: 2.5mm 3mm; margin-bottom: 2.5mm; font-size: 9.2pt; line-height: 1.35; color: #fff; }
+  .box b { display: block; font-size: 9.8pt; }
+  .b1 { background: #2f6df6; } .b2 { background: #6b4ce6; } .b3 { background: #12a596; } .b4 { background: #e0822a; } .b5 { background: #334155; }
+  .link { display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 7.5pt; color: var(--muted); text-align: center; }
+  .link .arr { font-size: 16pt; color: var(--ink); line-height: 1; }
+  .toc li { margin-bottom: 1.6mm; }
+  .toc { columns: 2; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <div class="tag">Project explanation</div>
+    <h1>Convene</h1>
+    <div class="sub">An interactive virtual meeting platform and data visualization system, built to run in any modern browser.</div>
+  </div>
+  <div class="pillars">
+    <div class="pillar"><b>Meet</b><span>Video meetings with screen sharing, chat, waiting room and full host controls.</span></div>
+    <div class="pillar"><b>Sit together</b><span>Backgrounds removed on-device; everyone seated around one shared 3D table, with AI eye contact.</span></div>
+    <div class="pillar"><b>Analyze together</b><span>Import, clean and chart data in live dashboards that everyone in the call sees and edits.</span></div>
+  </div>
+  <div class="foot">React 19 · WebRTC · MediaPipe · WebGL2 · Three.js · ECharts · Node.js · Socket.IO · SQLite</div>
+</div>
+
+<div class="section">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li>What Convene is</li>
+    <li>How to run it</li>
+    <li>Meetings</li>
+    <li>The virtual conference table</li>
+    <li>AI eye contact</li>
+    <li>Data Studio</li>
+    <li>Collaborative dashboards</li>
+    <li>Architecture</li>
+    <li>Key design decisions</li>
+    <li>Security</li>
+    <li>Testing and limits</li>
+    <li>5-minute demo script</li>
+  </ol>
+
+  <h2 style="margin-top:8mm"><span class="n">1</span>What Convene is</h2>
+  <p>Convene is a complete web application for holding video meetings, in the style of Google Meet, with three extra abilities that ordinary meeting tools don't have:</p>
+  <div class="grid2">
+    <div class="card"><h3>A shared 3D room</h3><p>Each person's background is cut away on their own computer. The cut-out people are then seated together around a virtual conference table, so the meeting feels like one room instead of a wall of boxes.</p></div>
+    <div class="card"><h3>AI eye contact</h3><p>When you look at the screen, your eyes point slightly below the camera. Convene gently redirects your irises toward the lens in real time, so others feel you are looking at them.</p></div>
+    <div class="card"><h3>Data Studio</h3><p>A full data-visualization module: import CSV, Excel or JSON, clean it, and build bar, line, pie, map, heatmap, scatter, real-time and comparison charts.</p></div>
+    <div class="card"><h3>Built for collaboration</h3><p>Dashboards opened inside a meeting are shared live: every chart, filter and click is synchronized across all participants, with live cursors.</p></div>
+  </div>
+
+  <h3>How the project is organized</h3>
+  <table>
+    <tr><th style="width:22%">Folder</th><th>What lives there</th></tr>
+    <tr><td><code>client/</code></td><td>The frontend: a React 19 single-page app built with Vite. Contains video calling (WebRTC), the AI video pipeline (MediaPipe + WebGL2), the 3D room (Three.js) and Data Studio (ECharts).</td></tr>
+    <tr><td><code>server/</code></td><td>The backend: a Node.js server with a REST API (Express 5), real-time signaling (Socket.IO), a SQLite database and JWT login.</td></tr>
+    <tr><td><code>scripts/</code></td><td>A small runner that starts frontend and backend together, or the HTTPS server for other devices.</td></tr>
+    <tr><td><code>docs/</code></td><td>This document and the presentation.</td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h2><span class="n">2</span>How to run it</h2>
+  <p>You need <b>Node.js 22.5 or newer</b>. Open PowerShell in the project folder and run:</p>
+  <table>
+    <tr><th style="width:34%">Command</th><th>What it does</th></tr>
+    <tr><td><code>npm run setup</code></td><td>Installs everything and downloads the AI models (about 4 MB). Only needed once.</td></tr>
+    <tr><td><code>npm run build</code></td><td>Builds the web app.</td></tr>
+    <tr><td><code>npm start</code></td><td>Starts Convene at <b>http://localhost:4000</b>.</td></tr>
+    <tr><td><code>npm run start:https</code></td><td>Same, over HTTPS, so phones and other laptops on your network can join with their cameras.</td></tr>
+    <tr><td><code>npm run dev</code></td><td>Developer mode with hot reload.</td></tr>
+    <tr><td><code>npm test</code></td><td>Runs the end-to-end server test.</td></tr>
+  </table>
+  <div class="callout"><b>Trying it alone.</b> Create an account, click <b>New meeting → Start an instant meeting</b>, then open <b>More options → Add test participants</b>. Up to 12 simulated people join through the real server over real WebRTC connections, so you can test the grid, the table and host controls without a second person.</div>
+  <div class="callout green"><b>Why HTTPS for other devices?</b> Browsers only allow camera and microphone access on <code>localhost</code> or on HTTPS. The HTTPS mode generates a self-signed certificate; on the other device, accept the browser warning once.</div>
+
+  <h3>Settings (environment variables)</h3>
+  <table>
+    <tr><th style="width:34%">Variable</th><th style="width:18%">Default</th><th>Purpose</th></tr>
+    <tr><td><code>PORT</code></td><td>4000</td><td>Port the server listens on</td></tr>
+    <tr><td><code>HTTPS</code></td><td>off</td><td><code>1</code> serves HTTPS with a generated certificate</td></tr>
+    <tr><td><code>TURN_URL</code> / <code>_USERNAME</code> / <code>_CREDENTIAL</code></td><td>none</td><td>Relay server for strict corporate or mobile networks</td></tr>
+    <tr><td><code>MAX_PARTICIPANTS</code></td><td>50</td><td>Cap per meeting</td></tr>
+    <tr><td><code>MAX_DATASET_BYTES</code></td><td>8 MB</td><td>Largest dataset shared into a meeting</td></tr>
+    <tr><td><code>JWT_SECRET</code></td><td>random</td><td>Login token signing key, saved in <code>server/data</code></td></tr>
+  </table>
+
+  <h2 style="margin-top:6mm"><span class="n">3</span>Meetings</h2>
+  <div class="grid2">
+    <div>
+      <h3>Create and join</h3>
+      <ul>
+        <li>Instant or scheduled meetings with readable codes like <code>abc-defg-hij</code>.</li>
+        <li>Join by pasting a code or full link; guests only need a name.</li>
+        <li>Invite: copy link, copy full invitation, or the phone share sheet.</li>
+      </ul>
+      <h3>Pre-join "green room"</h3>
+      <ul>
+        <li>Camera preview, mic level meter, device pickers.</li>
+        <li>Choose effects and grid or table layout before joining.</li>
+        <li>See who is already in the call.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>In the call</h3>
+      <ul>
+        <li>Mic and camera toggles; turning the camera off frees the device.</li>
+        <li>Speaking indicators, live device switching.</li>
+        <li>Screen sharing (screen, window or tab, with tab audio).</li>
+        <li>Chat, reactions, raise hand, participant list with status.</li>
+      </ul>
+      <h3>Host controls</h3>
+      <ul>
+        <li>Waiting room: admit, deny, admit all; lock the meeting.</li>
+        <li>Mute one or all, lower hands, remove people, add co-hosts, end for all.</li>
+        <li>All enforced on the server, so nobody can bypass them.</li>
+      </ul>
+    </div>
+  </div>
+  <p><b>History:</b> every meeting records attendance and talk time. Its summary page shows a talk-time chart, attendance table and chat transcript, with CSV export.</p>
+</div>
+
+<div class="section">
+  <h2><span class="n">4</span>The virtual conference table</h2>
+  <p>In table view, everyone appears seated together in a 3D room instead of in separate boxes. This is how it works:</p>
+  <ol class="steps">
+    <li><b>Cut out on your own device.</b> MediaPipe's selfie segmenter runs on your graphics card and separates you from your background. Smoothing between frames, soft edges and light-wrap avoid the "cardboard cut-out" look.</li>
+    <li><b>Auto-framing.</b> The face position is used to frame everyone at the same size, however close they sit to their camera.</li>
+    <li><b>Send a second, transparent video.</b> Normal video formats cannot carry transparency, so Convene packs the picture and its transparency mask side by side into one frame <code>[colour | alpha]</code>. The receiver unpacks them.</li>
+    <li><b>Seat everyone.</b> A Three.js scene places people on an arc around the table. Seats re-flow smoothly as people join or leave, with a second row above 12 people.</li>
+  </ol>
+  <h3>Room features</h3>
+  <ul>
+    <li>Name plates that glow for whoever is speaking, plus a spotlight and optional camera drift that follow the speaker.</li>
+    <li>A wall display showing the current screen share.</li>
+    <li>Six room backdrops and four table finishes; a Snapshot button saves a picture of the room.</li>
+    <li>People with their camera off get an illustrated avatar seat.</li>
+  </ul>
+
+  <h2 style="margin-top:6mm"><span class="n">5</span>AI eye contact</h2>
+  <p>Gaze correction runs entirely in your browser, in real time:</p>
+  <ol class="steps">
+    <li><b>Track the face.</b> MediaPipe Face Landmarker finds 478 points on your face, including both irises.</li>
+    <li><b>Estimate gaze.</b> A gaze analyzer smooths the points with One-Euro filters and measures where each iris sits between the eye corners.</li>
+    <li><b>Warp only the eyes.</b> A WebGL2 shader moves the iris toward the point that reads as "looking into the lens". The warp fades out smoothly, so eyelids and skin are untouched.</li>
+    <li><b>Know when to stop.</b> The effect fades out during blinks, strong head turns, or when you are clearly looking away on purpose, so it never looks uncanny.</li>
+  </ol>
+  <div class="callout">Optional <b>calibration</b>: look at the camera for two seconds and Convene learns your natural gaze. Strength is adjustable and a debug overlay shows the landmarks. No video ever goes to a server for processing.</div>
+  <p class="muted">Background effects in the same pipeline: blur, and replacement with built-in scenes. If a computer has no WebGL2, Convene falls back to plain video and the Effects panel explains why.</p>
+</div>
+
+<div class="section">
+  <h2><span class="n">6</span>Data Studio</h2>
+  <p>The visualization module is available inside every meeting (chart icon in the controls bar) and as a stand-alone page at <code>/studio</code>.</p>
+  <div class="grid2">
+    <div class="card"><h3>1 · Import</h3><ul>
+      <li>CSV with automatic delimiter detection</li>
+      <li>Excel <code>.xlsx</code> / <code>.xls</code> with a sheet picker</li>
+      <li>JSON arrays or nested data</li>
+      <li>Drag-and-drop, file picker or paste</li>
+      <li>Four sample datasets with ready dashboards</li></ul></div>
+    <div class="card"><h3>2 · Clean, filter, sort</h3><ul>
+      <li>Typed preview with automatic column types</li>
+      <li>Missing and invalid values counted separately</li>
+      <li>Fill with mean, median, zero, mode, previous value or a constant, or drop rows</li>
+      <li>Remove duplicates; one-click <b>Auto-clean</b></li>
+      <li>Filters, sorting, statistics and a correlation matrix</li></ul></div>
+    <div class="card"><h3>3 · Visualize</h3><ul>
+      <li>Bar, horizontal bar, stacked, line, area</li>
+      <li>Pie and donut</li>
+      <li>Scatter and bubble with trend line</li>
+      <li>Heatmap and geographic world map</li>
+      <li>KPI cards with sparklines, data tables</li>
+      <li>Real-time charts: business feed or live meeting talk time and network</li></ul></div>
+    <div class="card"><h3>4 · Explore and share</h3><ul>
+      <li>Tooltips, zoom, legends, per-chart filters and aggregations</li>
+      <li><b>Click any bar, slice or country to cross-filter</b> every chart</li>
+      <li><b>Compare datasets</b> side by side with differences</li>
+      <li>Export PNG, CSV, a full HTML report, or dashboard JSON</li>
+      <li>Save dashboards to your account</li></ul></div>
+  </div>
+
+  <h2 style="margin-top:6mm"><span class="n">7</span>Collaborative dashboards</h2>
+  <p>Inside a meeting, the dashboard is shared state held on the server. Every change (adding data, a chart, a filter, a title) is sent as a small <b>operation</b>:</p>
+  <ol class="steps">
+    <li>Your screen applies it instantly, so it feels immediate.</li>
+    <li>The server validates it, applies it, and broadcasts it in order.</li>
+    <li>Everyone else replays it with <b>the same code</b> (one shared reducer), so all screens always end up identical.</li>
+  </ol>
+  <ul>
+    <li><b>Present to everyone</b> makes all participants follow your dashboard; <b>Spotlight</b> zooms one chart on every screen.</li>
+    <li>Live cursors with names and mirrored hover highlights show what each person is pointing at.</li>
+    <li>People who join late receive the full current dashboard.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2><span class="n">8</span>Architecture</h2>
+  <div class="arch">
+    <div class="zone">
+      <div class="zt">Each participant's browser</div>
+      <div class="box b1"><b>Media engine</b>Camera, mic, screen share, voice activity</div>
+      <div class="box b2"><b>AI video pipeline</b>MediaPipe segmenter + face landmarks; WebGL2 gaze warp, blur, background, cut-out</div>
+      <div class="box b3"><b>Peer mesh (WebRTC)</b>5 fixed tracks per peer; receiver-driven quality</div>
+      <div class="box b4"><b>React UI</b>Grid · Spotlight · 3D Table · Data Studio</div>
+    </div>
+    <div class="link"><div class="arr">⇄</div>Socket.IO<br>signaling,<br>chat, host,<br>dashboard ops<br><br><div class="arr">⇄</div>REST<br>/api</div>
+    <div class="zone">
+      <div class="zt">Node.js server</div>
+      <div class="box b5"><b>Signaling</b>Rooms, waiting room, host rules, dashboard reducer, live feed</div>
+      <div class="box b5"><b>REST API</b>Login, meetings, summaries, saved dashboards</div>
+      <div class="box b5"><b>SQLite database</b>Users, meetings, attendance, messages, dashboards</div>
+      <p class="muted" style="font-size:8.8pt;margin-top:3mm">Video and audio flow <b>directly between browsers</b> (encrypted SRTP). The server only coordinates; it never sees the video.</p>
+    </div>
+  </div>
+
+  <h2><span class="n">9</span>Key design decisions</h2>
+  <table>
+    <tr><th style="width:38%">Decision</th><th>Why</th></tr>
+    <tr><td>Five fixed video/audio slots per connection, swapped with <code>replaceTrack</code></td><td>Screen sharing and camera toggles are instant, with no renegotiation and no glitches.</td></tr>
+    <tr><td>Cut-out sent as a separate packed track</td><td>Transparency survives normal video codecs. Grid viewers turn it off, so they don't pay for it.</td></tr>
+    <tr><td>Receivers tell senders what quality they need</td><td>A small thumbnail costs little bandwidth; someone off-screen costs nothing.</td></tr>
+    <tr><td>All AI runs on the sender's device</td><td>Privacy (no video on servers), and cost grows with senders, not viewers.</td></tr>
+    <tr><td>Dashboard as an operation log with one shared reducer</td><td>Every screen converges to the same state; late joiners sync easily.</td></tr>
+    <tr><td>Built-in <code>node:sqlite</code></td><td>No native build step: installs on any OS.</td></tr>
+    <tr><td>Frame timing driven by a worker</td><td>Effects keep running when the tab is in the background.</td></tr>
+  </table>
+
+  <h2 style="margin-top:4mm"><span class="n">10</span>Security</h2>
+  <ul>
+    <li>Passwords hashed with bcrypt; logins use JWT tokens, also checked on every real-time connection.</li>
+    <li>Signaling is relayed only between members of the same room.</li>
+    <li>Every host action is checked against the caller's role on the server; waiting-room admission and removal are tracked server-side.</li>
+    <li>Reactions are whitelisted, chat and datasets are size-capped, and strict security headers are sent.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2><span class="n">11</span>Testing and limits</h2>
+  <h3>What was tested</h3>
+  <ul>
+    <li>Automated end-to-end server test: login, meeting creation, waiting room, signaling relay, chat, dashboard sync and host controls.</li>
+    <li>In the browser: registering, creating and joining meetings, 4–6 participants over real WebRTC, the 3D table with all seats in frame, Data Studio with samples, map, scatter, cross-filtering, CSV import and auto-clean, and the meeting summary.</li>
+  </ul>
+  <h3>Honest limits</h3>
+  <ul>
+    <li><b>Group size.</b> In a mesh, every browser connects to every other one. That works well up to about 8–12 people with video. For 50+ people a media server (such as LiveKit or mediasoup) would replace the mesh; the design is ready for it, but it is not included.</li>
+    <li><b>Real camera effects</b> (background removal and eye contact on a live camera) should be checked on your own machine; they could not be exercised in the automated test environment.</li>
+    <li>Calls across strict corporate or mobile networks need a TURN relay server, configured with the <code>TURN_*</code> settings.</li>
+  </ul>
+
+  <h2 style="margin-top:6mm"><span class="n">12</span>5-minute demo script</h2>
+  <ol class="steps">
+    <li><b>Home:</b> create an account, then <b>New meeting → Start an instant meeting</b>.</li>
+    <li><b>Pre-join:</b> show the mic meter, open <b>Effects</b>: blur, then the Skyline background, then <b>Eye contact</b> with the debug overlay. Choose <i>Conference table</i> and join.</li>
+    <li><b>Scale:</b> More options → <b>Add test participants</b> → 6. Show the grid, connection badges and the speaker ring.</li>
+    <li><b>Table:</b> switch to the conference table. Change the room and table finish, toggle <i>Follow speaker</i>, take a <b>Snapshot</b>.</li>
+    <li><b>Share screen:</b> share a tab; it appears on the wall display in the 3D room.</li>
+    <li><b>Host controls:</b> turn on <i>Require approval</i>, open the invite link in a private window, admit from the People panel, then mute and remove someone.</li>
+    <li><b>Data:</b> open <b>Data Studio</b>, load <i>World indicators</i>, click a country to cross-filter, <b>Present to everyone</b>, add a real-time talk-time chart, export the <b>HTML report</b>.</li>
+    <li><b>Import:</b> paste a CSV with gaps, open <b>Clean</b>, run <b>Auto-clean</b>, then <b>Compare datasets</b>.</li>
+    <li><b>After the call:</b> History → <i>Summary</i> shows talk time, attendance and chat.</li>
+  </ol>
+  <h3>Keyboard shortcuts</h3>
+  <table>
+    <tr><th style="width:30%">Keys</th><th>Action</th></tr>
+    <tr><td><code>Ctrl+D</code></td><td>Toggle microphone</td></tr>
+    <tr><td><code>Ctrl+E</code></td><td>Toggle camera</td></tr>
+    <tr><td><code>Ctrl+Alt+H</code></td><td>Raise or lower hand</td></tr>
+    <tr><td><code>Ctrl+Alt+C</code></td><td>Open chat</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

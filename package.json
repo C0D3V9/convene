@@ -1,0 +1,16 @@
+{
+  "name": "convene",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Convene: real-time video meetings with a virtual conference table, AI eye contact and collaborative data dashboards",
+  "type": "module",
+  "scripts": {
+    "setup": "npm install --prefix server && npm install --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "start:https": "node scripts/run.mjs start-https",
+    "dev": "node scripts/run.mjs dev",
+    "test": "npm test --prefix server"
+  },
+  "engines": { "node": ">=22.5" }
+}
